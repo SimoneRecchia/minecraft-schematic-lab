@@ -1,6 +1,6 @@
 {
   "name": "minecraft-schematic-lab",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "license": "AGPL-3.0-only",
   "type": "module",
   "packageManager": "pnpm@11.6.0",
@@ -47,7 +47,7 @@
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.2",
     "concurrently": "^9.1.0",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.17.0",
     "globals": "^15.14.0",
     "prettier": "^3.4.2",
@@ -55,7 +55,7 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.1",
-    "vitest": "^3.0.5"
+    "vitest": "^5.1.2"
   },
   "description": "Describe a Minecraft build to Claude; get an expert-quality schematic with a live 3D preview using the real game textures, for any Java version from 1.8 to the latest."
 }

@@ -3,6 +3,14 @@
 Installed plugins update when `version` changes (root `package.json`, synced into the plugin and the
 desktop extension by `pnpm bundle`).
 
+## 0.6.1
+
+- Fixed: with Minecraft 26.1 and newer, renders (`render_views` and the preview after
+  `create_build` / `edit_build`) failed with "r?.startsWith is not a function" as soon as the build
+  had a stained glass pane or another of the models that newer client jars write with a texture
+  `{ "sprite": …, "force_translucent": … }` instead of a plain name. Thanks to @liamryan391 (#20).
+- Development: esbuild 0.28 and vitest 5.
+
 ## 0.6.0
 
 - **Gravity.** Sand, red sand, gravel, concrete powder, anvils and the dragon egg fall when what
