@@ -754,7 +754,7 @@ function colorFor(state) {
 }
 
 // packages/shared/src/version.ts
-var APP_VERSION = "0.6.0";
+var APP_VERSION = "0.6.1";
 
 // apps/server/src/assets/ModelBaker.ts
 var DIRS = ["down", "up", "north", "south", "west", "east"];
@@ -949,6 +949,7 @@ var ModelBaker = class {
     this.pack = pack;
     pack.manifest.textures.forEach((n, i) => this.layerOf.set(n, i));
   }
+  pack;
   layerOf = /* @__PURE__ */ new Map();
   resolved = /* @__PURE__ */ new Map();
   cache = /* @__PURE__ */ new Map();
@@ -1267,6 +1268,7 @@ var AssetStore = class {
   }) {
     this.onStatus = onStatus;
   }
+  onStatus;
   packs = /* @__PURE__ */ new Map();
   loading = /* @__PURE__ */ new Map();
   status = /* @__PURE__ */ new Map();
@@ -2281,6 +2283,13 @@ var Transform = class _Transform {
     this.ty = ty;
     this.tz = tz;
   }
+  a;
+  b;
+  c;
+  d;
+  tx;
+  ty;
+  tz;
   static IDENTITY = new _Transform(1, 0, 0, 1, 0, 0, 0);
   static translate(x, y, z3) {
     return new _Transform(1, 0, 0, 1, x, y, z3);
@@ -2437,6 +2446,7 @@ var InternalPalette = class {
   constructor(catalog) {
     this.catalog = catalog;
   }
+  catalog;
   entries = [{ state: AIR_STATE, name: "air", props: {}, flags: 0 }];
   index = /* @__PURE__ */ new Map([[`${AIR_STATE}|0`, 0]]);
   transformed = /* @__PURE__ */ new Map();
@@ -3283,6 +3293,7 @@ var StateTable = class {
   constructor(isFullCube) {
     this.isFullCube = isFullCube;
   }
+  isFullCube;
   infos = [];
   ids = /* @__PURE__ */ new Map();
   withCache = [];
@@ -6222,6 +6233,10 @@ var PistonStructure = class {
     this.pushDir = extending ? pistonDir : OPPOSITE2[pistonDir];
     this.start = w.rel(piston, pistonDir, extending ? 1 : 2);
   }
+  w;
+  piston;
+  pistonDir;
+  extending;
   toPush = [];
   toDestroy = [];
   pushDir;
@@ -6432,6 +6447,7 @@ var Expr = class {
     if (k !== tokens.length) throw new Error(`Unexpected "${tokens[k]}" in "${source}".`);
     this.names = names;
   }
+  source;
   node;
   names;
   eval(vars) {
@@ -6555,6 +6571,9 @@ var Circuit = class {
       }
     }
   }
+  world;
+  spec;
+  origin;
   inputs = /* @__PURE__ */ new Map();
   outputs = /* @__PURE__ */ new Map();
   errors = [];
@@ -7328,6 +7347,10 @@ var BlockResolver = class {
     this.specPalette = specPalette;
     this.seed = seed;
   }
+  catalog;
+  palette;
+  specPalette;
+  seed;
   cache = /* @__PURE__ */ new Map();
   noise = /* @__PURE__ */ new Map();
   errors = [];
@@ -7616,6 +7639,14 @@ var CompileContext = class {
     this.components = components;
     this.seed = spec.seed ?? hashString(spec.name) % 1e5;
   }
+  spec;
+  catalog;
+  volume;
+  palette;
+  resolver;
+  scriptRunner;
+  paletteDefs;
+  components;
   transform = Transform.IDENTITY;
   mask = null;
   prov = 0;
@@ -8603,6 +8634,8 @@ var TreeBuilder = class {
     this.leaves = leavesRef ? ctx.source(leavesRef, { persistent: "true" }) : null;
     this.rnd = makeRng(seed);
   }
+  ctx;
+  base;
   logs;
   leaves;
   rnd;
@@ -9435,6 +9468,8 @@ var OperationRunner = class {
     this.ctx = ctx;
     this.scriptTimeoutMs = scriptTimeoutMs;
   }
+  ctx;
+  scriptTimeoutMs;
   depth = 0;
   run(op, path2, trail) {
     const ctx = this.ctx;
@@ -9702,7 +9737,7 @@ function describe(thrown) {
   }
 }
 var nodeScriptRunner = (code, api, timeoutMs) => {
-  const FAIL = Symbol("fail");
+  const FAIL = /* @__PURE__ */ Symbol("fail");
   const seen = {
     failure: null,
     limit: null
@@ -10874,6 +10909,7 @@ var Reader = class {
   constructor(buf) {
     this.buf = buf;
   }
+  buf;
   pos = 0;
   need(n) {
     if (this.pos + n > this.buf.length) throw new Error("The NBT data ends too early.");
@@ -11888,6 +11924,8 @@ var RegionFile = class _RegionFile {
     this.rx = rx;
     this.rz = rz;
   }
+  rx;
+  rz;
   chunks = new Array(1024).fill(null);
   static index(cx, cz) {
     return (cx & 31) + (cz & 31) * 32;
@@ -13190,6 +13228,7 @@ var UserError = class extends Error {
     super(message);
     this.status = status;
   }
+  status;
 };
 var augmented = /* @__PURE__ */ new Set();
 var VIEWER_RECONNECT_MS = 4e3;
@@ -13202,6 +13241,12 @@ var BuildService = class {
     this.config = config;
     this.sites = sites;
   }
+  store;
+  assets;
+  hub;
+  capture;
+  config;
+  sites;
   current = null;
   volumeCache = null;
   changesCache = null;
@@ -14135,6 +14180,7 @@ var CaptureBroker = class {
   constructor(hub) {
     this.hub = hub;
   }
+  hub;
   pending = /* @__PURE__ */ new Map();
   seq = 0;
   async request(req, timeoutMs = 25e3) {

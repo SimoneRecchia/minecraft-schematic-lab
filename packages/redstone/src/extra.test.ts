@@ -100,10 +100,10 @@ describe('speed', () => {
     }
     blocks['3,0,0'] = 'redstone_wire';
     const w = makeWorld('1.21.4', blocks);
-    const t = performance.now();
+    const t = Date.now();
     w.powerOn(10);
     w.run(200);
-    const ms = performance.now() - t;
+    const ms = Date.now() - t;
     // 210 game ticks; the game itself does 20 per second.
     expect(ms).toBeLessThan(3000);
   });
