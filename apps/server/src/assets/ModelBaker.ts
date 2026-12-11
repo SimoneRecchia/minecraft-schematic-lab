@@ -262,6 +262,12 @@ export function textureName(value: RawTexture | undefined): string | undefined {
  * cullfaces, tint indices and weighted random variants. Block-entity blocks the game draws in
  * code (chests, beds, signs, banners, heads) get simple stand-in shapes.
  */
+/** The sprite name of a texture value, whether written as a string or as `{ sprite, … }`. */
+export function textureName(value: RawTexture | undefined): string | undefined {
+  if (typeof value === 'string') return value;
+  return typeof value?.sprite === 'string' ? value.sprite : undefined;
+}
+
 export class ModelBaker {
   private readonly layerOf = new Map<string, number>();
   private readonly resolved = new Map<string, ResolvedModel | null>();
