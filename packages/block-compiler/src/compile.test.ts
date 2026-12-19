@@ -309,6 +309,7 @@ describe('compileBuildSpec', () => {
       "set.constructor('return typeof process')()",
       "args.constructor.constructor('return typeof process')()",
       "Object.constructor('return typeof process')()",
+      "globalThis.constructor.constructor('return typeof process')()",
       "(() => { try { op({ type: 'nope' }); } catch (e) { return e.constructor.constructor('return typeof process')(); } })()",
       "(() => { try { set({ valueOf() { throw new Error('x'); } }, 0, 0, 'stone'); } catch (e) { return e.constructor.constructor('return typeof process')(); } })()",
       'typeof globalThis.process + typeof require + typeof Atomics + typeof WebAssembly',

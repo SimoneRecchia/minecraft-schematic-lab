@@ -72,7 +72,7 @@ export const nodeScriptRunner: ScriptRunner = (code, api, timeoutMs) => {
     }
   };
 
-  const context = vm.createContext({}, { microtaskMode: 'afterEvaluate' });
+  const context = vm.createContext(Object.create(null), { microtaskMode: 'afterEvaluate' });
   const install = vm.runInContext(
     `(function (bridge, FAIL, primitiveJson, namesJson, argsJson, globalsJson) {
       'use strict';

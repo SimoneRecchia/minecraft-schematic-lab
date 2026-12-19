@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { AssetStatus, BakedBlock } from '@minecraft-schematic-lab/shared';
 import { appDir } from '../paths';
 import { buildPack, type PackData } from './buildPack';
-import { obtainClientJar } from './clientJar';
+import { checkVersion, obtainClientJar } from './clientJar';
 import { ModelBaker } from './ModelBaker';
 
 /** Bump when the cached pack layout changes so old caches are rebuilt. */
@@ -27,11 +27,13 @@ export class AssetStore {
   constructor(private readonly onStatus: (s: AssetStatus) => void = () => {}) {}
 
   getStatus(version: string): AssetStatus {
+    checkVersion(version);
     if (this.packs.has(version)) return { version, state: 'ready' };
     return this.status.get(version) ?? { version, state: 'missing' };
   }
 
   peek(version: string): LoadedPack | undefined {
+    checkVersion(version);
     return this.packs.get(version);
   }
 
@@ -41,6 +43,7 @@ export class AssetStore {
   }
 
   ensure(version: string): Promise<LoadedPack> {
+    checkVersion(version);
     const ready = this.packs.get(version);
     if (ready) return Promise.resolve(ready);
     let p = this.loading.get(version);
@@ -97,6 +100,7 @@ export class AssetStore {
   }
 
   async bake(version: string, states: string[]): Promise<Record<string, BakedBlock>> {
+    checkVersion(version);
     const pack = await this.ensure(version);
     const out: Record<string, BakedBlock> = {};
     for (const s of states) out[s] = pack.baker.bake(s);
