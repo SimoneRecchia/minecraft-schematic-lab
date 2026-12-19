@@ -44,6 +44,7 @@ export class ProjectStore {
   private readonly root = appDir('projects');
 
   private dir(id: string): string {
+    if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Invalid project id "${id}".`);
     return join(this.root, id);
   }
 

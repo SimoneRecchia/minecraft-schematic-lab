@@ -139,7 +139,13 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join as join2 } from "node:path";
 var MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+function checkVersion(version) {
+  if (!/^[0-9a-z][0-9a-z._-]*$/i.test(version) || version.includes(".."))
+    throw new Error(`Invalid Minecraft version "${version}".`);
+  return version;
+}
 function findLocalJar(version) {
+  checkVersion(version);
   const candidates = [
     join2(appDir("jars"), `${version}.jar`),
     join2(minecraftDir(), "versions", version, `${version}.jar`)
@@ -152,6 +158,7 @@ async function fetchJson(url) {
   return await res.json();
 }
 async function downloadClientJar(version, progress) {
+  checkVersion(version);
   progress(`Fetching the Minecraft ${version} version list\u2026`);
   const manifest = await fetchJson(MANIFEST);
   const entry = manifest.versions.find((v) => v.id === version);
@@ -1273,10 +1280,12 @@ var AssetStore = class {
   loading = /* @__PURE__ */ new Map();
   status = /* @__PURE__ */ new Map();
   getStatus(version) {
+    checkVersion(version);
     if (this.packs.has(version)) return { version, state: "ready" };
     return this.status.get(version) ?? { version, state: "missing" };
   }
   peek(version) {
+    checkVersion(version);
     return this.packs.get(version);
   }
   setStatus(s) {
@@ -1284,6 +1293,7 @@ var AssetStore = class {
     this.onStatus(s);
   }
   ensure(version) {
+    checkVersion(version);
     const ready = this.packs.get(version);
     if (ready) return Promise.resolve(ready);
     let p = this.loading.get(version);
@@ -1337,6 +1347,7 @@ var AssetStore = class {
     }
   }
   async bake(version, states) {
+    checkVersion(version);
     const pack = await this.ensure(version);
     const out = {};
     for (const s of states) out[s] = pack.baker.bake(s);
@@ -9764,7 +9775,7 @@ var nodeScriptRunner = (code, api, timeoutMs) => {
       return FAIL;
     }
   };
-  const context = vm.createContext({}, { microtaskMode: "afterEvaluate" });
+  const context = vm.createContext(/* @__PURE__ */ Object.create(null), { microtaskMode: "afterEvaluate" });
   const install = vm.runInContext(
     `(function (bridge, FAIL, primitiveJson, namesJson, argsJson, globalsJson) {
       'use strict';
@@ -14291,6 +14302,7 @@ function writeJson(path2, value) {
 var ProjectStore = class {
   root = appDir("projects");
   dir(id) {
+    if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Invalid project id "${id}".`);
     return join9(this.root, id);
   }
   read(id) {

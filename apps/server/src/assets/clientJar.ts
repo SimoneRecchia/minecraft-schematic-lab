@@ -7,8 +7,15 @@ const MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.jso
 
 export type Progress = (message: string, fraction?: number) => void;
 
+export function checkVersion(version: string): string {
+  if (!/^[0-9a-z][0-9a-z._-]*$/i.test(version) || version.includes('..'))
+    throw new Error(`Invalid Minecraft version "${version}".`);
+  return version;
+}
+
 /** A client jar already on disk: the player's launcher install, or one we downloaded before. */
 export function findLocalJar(version: string): string | null {
+  checkVersion(version);
   const candidates = [
     join(appDir('jars'), `${version}.jar`),
     join(minecraftDir(), 'versions', version, `${version}.jar`),
@@ -27,6 +34,7 @@ async function fetchJson<T>(url: string): Promise<T> {
  * are used, locally; nothing is redistributed). Verified against Mojang's SHA-1.
  */
 export async function downloadClientJar(version: string, progress: Progress): Promise<string> {
+  checkVersion(version);
   progress(`Fetching the Minecraft ${version} version list…`);
   const manifest = await fetchJson<{ versions: { id: string; url: string }[] }>(MANIFEST);
   const entry = manifest.versions.find((v) => v.id === version);
